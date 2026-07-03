@@ -210,7 +210,7 @@ export default function Navbar() {
                 </div>
               </div>
             </div>
-            <a href="#pricing">Pricing</a>
+            <Link href="/pricing" className={isActive('/pricing') ? 'is-active' : undefined} aria-current={isActive('/pricing') ? 'page' : undefined}>Pricing</Link>
             <a href="#integrations">Integration</a>
             <a href="#features">
               Resources{' '}
@@ -275,7 +275,7 @@ export default function Navbar() {
             {c.title}
           </Link>
         ))}
-        <a href="#pricing" onClick={() => setMobileOpen(false)}>Pricing</a>
+        <Link href="/pricing" className={isActive('/pricing') ? 'is-active' : undefined} aria-current={isActive('/pricing') ? 'page' : undefined} onClick={() => setMobileOpen(false)}>Pricing</Link>
         <a href="#integrations" onClick={() => setMobileOpen(false)}>Integration</a>
         <a href="#features" onClick={() => setMobileOpen(false)}>Resources</a>
         <a href="#features" onClick={() => setMobileOpen(false)}>Tools</a>
