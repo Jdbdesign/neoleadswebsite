@@ -23642,13 +23642,17 @@
   /* ===== Weekly tip signup (Section 11) ===== */
   .pp-signup { padding: 60px 0 80px; }
   .pp-signup-band {
-    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 18px; text-align: center;
     background: var(--bg-card);
     border: 1px solid var(--bg-card-border);
-    border-radius: 16px; padding: 26px 30px;
+    border-radius: 16px; padding: 34px 30px;
   }
-  .pp-signup-label { font-size: 15px; font-weight: 600; color: #fff; }
-  .pp-signup-form { display: flex; gap: 10px; flex: 1; min-width: 260px; }
+  .pp-signup-label { font-size: 16px; font-weight: 600; color: #fff; }
+  .pp-signup-form {
+    display: flex; justify-content: center; gap: 10px;
+    width: 100%; max-width: 460px;
+  }
   .pp-signup-form input {
     flex: 1; min-width: 0; max-width: 320px;
     font-family: inherit; font-size: 14px; color: #fff;
@@ -23659,20 +23663,6 @@
   }
   .pp-signup-form input::placeholder { color: var(--text-muted); }
   .pp-signup-form input:focus { border-color: var(--brand); outline: none; }
-  .pp-store-badges { display: flex; gap: 10px; margin-left: auto; }
-  .pp-store-badge {
-    display: flex; align-items: center; gap: 9px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--bg-card-border);
-    border-radius: 9px; padding: 8px 14px;
-    transition: border-color 0.2s ease;
-  }
-  .pp-store-badge:hover { border-color: rgba(108,43,223,0.5); }
-  .pp-store-badge .lucide { width: 19px; height: 19px; color: #fff; }
-  .pp-store-badge span { display: flex; flex-direction: column; line-height: 1.25; }
-  .pp-store-badge small { font-size: 9px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-  .pp-store-badge span { font-size: 13px; font-weight: 600; color: #fff; }
-
   /* Nav: plain links (Pricing) active state */
   .nav-links > a.is-active { color: #fff; }
 
@@ -23708,9 +23698,7 @@
     .pp-ent-row { flex-direction: column; }
     .pp-ent-row-bottom { flex-direction: row; flex-wrap: wrap; justify-content: center; }
     .pp-ent-visual { padding: 16px; }
-    .pp-signup-band { flex-direction: column; align-items: stretch; text-align: center; }
     .pp-signup-form { flex-direction: column; }
     .pp-signup-form input { max-width: none; }
-    .pp-store-badges { margin: 0 auto; }
   }
   .mobile-menu > a.is-active { color: #fff; font-weight: 600; }
