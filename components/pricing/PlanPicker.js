@@ -52,15 +52,37 @@ export default function PlanPicker() {
   const [dragPos, setDragPos] = useState(null); // 0..1 while dragging, else null
   const [billing, setBilling] = useState('monthly');
   const trackRef = useRef(null);
+  // Synchronous mirrors of the drag/selection state. React 18 batches the
+  // continuous pointermove events and doesn't flush them before a follow-up
+  // click, so reading `committed`/`liveIndex` off the render closure inside a
+  // CTA handler can see a stale (default) value when the user flicks the handle
+  // and clicks quickly. These refs update imperatively in the same tick, so the
+  // commit on release and the CTA always act on the true current selection.
+  const dragPosRef = useRef(null);
+  const liveIndexRef = useRef(defaultIndex);
   const router = useRouter();
+
+  const setDrag = (v) => {
+    dragPosRef.current = v;
+    setDragPos(v);
+  };
+  // Commit a stopper index and keep the synchronous mirror in lockstep.
+  const commitIndex = (idx) => {
+    liveIndexRef.current = idx;
+    setCommitted(idx);
+  };
 
   // Section 1 entry point. Capture the selection (plan tier, stopper, billing)
   // and hand off into the checkout flow via query params. The active plan's CTA
   // uses the live stopper the user landed on; other plans start at their first
   // stopper. An existing session skips auth and goes straight to checkout.
+  // Reads liveIndexRef (not the render closure) so a click right after a drag
+  // never loses the selection to render-timing batching.
   const choosePlan = (plan, planIdx) => {
+    const liveIdx = liveIndexRef.current;
+    const activeIdx = stops[liveIdx].planIdx;
     const firstStopIdx = stops.findIndex((s) => s.planKey === plan.key);
-    const stopper = planIdx === activePlanIdx ? liveIndex - firstStopIdx + 1 : 1;
+    const stopper = planIdx === activeIdx ? liveIdx - firstStopIdx + 1 : 1;
     const params = new URLSearchParams({ plan: plan.key, stopper: String(stopper), billing });
     const hasSession = typeof document !== 'undefined' && document.cookie.includes('neo_session=');
     router.push(`${hasSession ? '/checkout' : '/signup'}?${params.toString()}`);
@@ -82,15 +104,25 @@ export default function PlanPicker() {
   const onPointerDown = (e) => {
     e.preventDefault();
     trackRef.current.setPointerCapture(e.pointerId);
-    setDragPos(posFromEvent(e));
+    const p = posFromEvent(e);
+    liveIndexRef.current = nearestStopIndex(stops, p);
+    setDrag(p);
   };
   const onPointerMove = (e) => {
-    if (dragPos !== null) setDragPos(posFromEvent(e));
+    if (dragPosRef.current === null) return;
+    const p = posFromEvent(e);
+    liveIndexRef.current = nearestStopIndex(stops, p);
+    setDrag(p);
   };
-  const onPointerUp = () => {
-    if (dragPos === null) return;
-    setCommitted(nearestStopIndex(stops, dragPos));
-    setDragPos(null);
+  const onPointerUp = (e) => {
+    if (dragPosRef.current === null) return;
+    // Release capture immediately so a follow-up click on a plan CTA isn't
+    // swallowed by the still-captured track.
+    if (e && e.pointerId != null && trackRef.current?.hasPointerCapture?.(e.pointerId)) {
+      trackRef.current.releasePointerCapture(e.pointerId);
+    }
+    commitIndex(nearestStopIndex(stops, dragPosRef.current));
+    setDrag(null);
   };
 
   const onKeyDown = (e) => {
@@ -99,7 +131,7 @@ export default function PlanPicker() {
     if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') next = Math.max(committed - 1, 0);
     if (e.key === 'Home') next = 0;
     if (e.key === 'End') next = stops.length - 1;
-    if (next !== null) { e.preventDefault(); setCommitted(next); }
+    if (next !== null) { e.preventDefault(); commitIndex(next); }
   };
 
   // Card price line: fixed for Base/Pro; Smart/Prime show the live stopper
@@ -186,7 +218,7 @@ export default function PlanPicker() {
                 tabIndex={-1}
                 className={`pp-zone-label${i === activePlanIdx ? ' is-on' : ''}`}
                 style={{ width: `${z.share * 100}%` }}
-                onClick={() => setCommitted(stops.findIndex((s) => s.planKey === z.key))}
+                onClick={() => commitIndex(stops.findIndex((s) => s.planKey === z.key))}
               >
                 {z.name}
               </button>
