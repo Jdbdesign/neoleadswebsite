@@ -34,6 +34,24 @@
   top: 0;
   z-index: 20;
 }
+.co-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: 1px solid var(--bg-card-border);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.co-back-top:hover { color: #fff; border-color: var(--brand); background: rgba(108, 43, 223, 0.08); }
+.co-back-top .lucide { width: 16px; height: 16px; }
+
 .co-logo {
   font-family: 'Outfit', sans-serif;
   font-weight: 800;
@@ -392,7 +410,9 @@
 }
 @media (max-width: 560px) {
   .co-main { padding: 24px 16px 60px; }
-  .co-header { padding: 14px 16px; }
+  .co-header { padding: 14px 16px; gap: 12px; }
+  .co-back-top { padding: 7px 9px; }
+  .co-back-top span { display: none; } /* arrow-only to save width */
   .co-social { grid-template-columns: 1fr; }
   .co-card-grid { grid-template-columns: 1fr; }
   .co-review-actions { flex-direction: column; }

@@ -7,6 +7,7 @@
 // handle snaps to that stopper and the matching plan card highlights.
 
 import { useMemo, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Icon from '../Icon';
 import { PLANS, FEATURE_ROWS, YEARLY_DISCOUNT } from './pricingData';
 
@@ -51,6 +52,19 @@ export default function PlanPicker() {
   const [dragPos, setDragPos] = useState(null); // 0..1 while dragging, else null
   const [billing, setBilling] = useState('monthly');
   const trackRef = useRef(null);
+  const router = useRouter();
+
+  // Section 1 entry point. Capture the selection (plan tier, stopper, billing)
+  // and hand off into the checkout flow via query params. The active plan's CTA
+  // uses the live stopper the user landed on; other plans start at their first
+  // stopper. An existing session skips auth and goes straight to checkout.
+  const choosePlan = (plan, planIdx) => {
+    const firstStopIdx = stops.findIndex((s) => s.planKey === plan.key);
+    const stopper = planIdx === activePlanIdx ? liveIndex - firstStopIdx + 1 : 1;
+    const params = new URLSearchParams({ plan: plan.key, stopper: String(stopper), billing });
+    const hasSession = typeof document !== 'undefined' && document.cookie.includes('neo_session=');
+    router.push(`${hasSession ? '/checkout' : '/signup'}?${params.toString()}`);
+  };
 
   const handlePos = dragPos ?? stops[committed].pos;
   const liveIndex = dragPos === null ? committed : nearestStopIndex(stops, dragPos);
@@ -219,7 +233,7 @@ export default function PlanPicker() {
                     <button
                       type="button"
                       className={active ? 'btn-primary pp-plan-cta' : 'btn-ghost pp-plan-cta'}
-                      onClick={() => setCommitted(stops.findIndex((s) => s.planKey === plan.key))}
+                      onClick={() => choosePlan(plan, i)}
                     >
                       Choose {plan.name}
                     </button>
