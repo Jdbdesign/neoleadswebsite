@@ -17,6 +17,10 @@ const STATE_CONFIG = {
   // often-correct monitoring configuration (per content spec).
   strong_enforcement: { icon: 'circle-check-big', className: 'tool-result--valid', badge: 'Strong Enforcement' },
   monitoring_only: { icon: 'circle-alert', className: 'tool-result--warning', badge: 'Monitoring Only' },
+  // CNAME Checker has no "valid vs invalid" distinction (a general DNS
+  // alias either exists or doesn't) — "Found" avoids implying the tool
+  // judged the target as correct for any particular platform.
+  found: { icon: 'circle-check-big', className: 'tool-result--valid', badge: 'Found' },
 };
 
 export default function ToolResultCard({ state, title, children }) {

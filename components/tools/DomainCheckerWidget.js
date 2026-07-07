@@ -14,6 +14,7 @@ import { useState } from 'react';
 import Icon from '../Icon';
 
 export default function DomainCheckerWidget({
+  label = 'Enter your domain name',
   placeholder = 'example.com',
   buttonLabel = 'Check',
   buttonLoadingLabel = 'Checking...',
@@ -45,7 +46,7 @@ export default function DomainCheckerWidget({
     <div className="tool-widget">
       <form className="tool-widget-form" onSubmit={handleSubmit}>
         <label className="tool-widget-label" htmlFor="tool-domain-input">
-          Enter your domain name
+          {label}
         </label>
         <div className="tool-widget-row">
           <input
