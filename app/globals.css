@@ -24836,3 +24836,96 @@
       transform: rotate(90deg);
     }
   }
+
+/* ==========================================================================
+   DOMAIN BLACKLIST CHECKER
+   ========================================================================== */
+
+  /* Hero-level Spamhaus disclaimer — sits below the tool widget, visible
+     before anyone even runs a check, so the gap is disclosed up front. */
+  .tool-hero-disclaimer {
+    max-width: 640px;
+    margin: 16px auto 0;
+    padding: 12px 16px;
+    background: rgba(245, 158, 11, 0.06);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    text-align: left;
+  }
+  .tool-hero-disclaimer strong {
+    color: var(--highlight-yellow);
+  }
+
+  /* In-result Spamhaus disclaimer. Deliberately styled at the SAME weight
+     as .tool-result-facts / .tool-issue (not smaller, not muted-grey) so it
+     competes for attention with a "Clean" headline rather than reading as
+     fine print underneath it. Shown on every result state. */
+  .tool-result-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    background: rgba(245, 158, 11, 0.07);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 4px 0 14px;
+  }
+  .tool-result-disclaimer .lucide {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    color: var(--highlight-yellow);
+    margin-top: 1px;
+  }
+
+  /* Informational (non-issue) note variant — e.g. "domain resolves to IP X" —
+     distinct from the amber warning-toned .tool-result-note used elsewhere. */
+  .tool-result-note--info {
+    color: var(--text-secondary);
+  }
+  .tool-result-note--info .lucide {
+    color: var(--brand-light);
+  }
+  .tool-result-note--info code {
+    background: rgba(255, 255, 255, 0.06);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12.5px;
+  }
+
+  /* Per-listing removal links inside the issues list */
+  .tool-result-issues a {
+    color: var(--brand-light);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: rgba(139, 77, 255, 0.4);
+  }
+  .tool-result-issues a:hover {
+    color: #fff;
+  }
+
+  /* Major-blacklist ("listed_major") CTA block — the strongest, most direct
+     upsell of any tool page: two stacked, prominent links (primary button +
+     secondary case-study link), not a single generic CTA. */
+  .tool-result-major-cta {
+    margin-top: 6px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(239, 68, 68, 0.2);
+  }
+  .tool-result-major-cta > p {
+    margin-bottom: 14px;
+  }
+  .tool-result-major-cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tool-result-major-cta-buttons .tool-result-cta {
+    width: fit-content;
+  }

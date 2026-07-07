@@ -7,6 +7,7 @@
 
 import DomainCheckerWidget from './DomainCheckerWidget';
 import SslResult from './SslResult';
+import { parseToolApiResponse } from '@/lib/tools/apiClient';
 
 async function checkSslDomain(domain) {
   const res = await fetch('/api/tools/ssl-checker', {
@@ -14,8 +15,7 @@ async function checkSslDomain(domain) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ domain }),
   });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+  const data = await parseToolApiResponse(res);
   return data.result;
 }
 

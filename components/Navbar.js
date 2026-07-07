@@ -49,7 +49,7 @@ const TOOLS_COLUMNS = [
       // { href: '/tools/dmarc-record-generator', icon: 'file-check', title: 'DMARC Record Generator', desc: 'Create a DMARC record with the right policy' },
       { href: '/tools/cname-checker', icon: 'link', title: 'CNAME Checker', desc: 'Confirm your CNAME records are pointing correctly' },
       { href: '/tools/ssl-checker', icon: 'lock', title: 'SSL Checker', desc: 'Check SSL certificate status and expiration' },
-      { href: '/tools/domain-blacklist-checker', icon: 'shield-alert', title: 'Domain Blacklist Checker', desc: 'Scan against 80+ major blacklists' },
+      { href: '/tools/domain-blacklist-checker', icon: 'shield-alert', title: 'Domain Blacklist Checker', desc: 'Scan against 15 major blacklists' },
     ],
   },
   {
