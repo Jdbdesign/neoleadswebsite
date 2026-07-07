@@ -21,6 +21,20 @@ const STATE_CONFIG = {
   // alias either exists or doesn't) — "Found" avoids implying the tool
   // judged the target as correct for any particular platform.
   found: { icon: 'circle-check-big', className: 'tool-result--valid', badge: 'Found' },
+  // SSL Checker states. "invalid" covers expired/self-signed/hostname
+  // mismatch AND "no HTTPS at all" as a single red state with distinct copy
+  // per case (not a 4th visual state) — see lib/tools/ssl.js and
+  // SslResult.js for how `reason` drives the message.
+  expiring_soon: { icon: 'circle-alert', className: 'tool-result--warning', badge: 'Expiring Soon' },
+  invalid: { icon: 'circle-x', className: 'tool-result--not-found', badge: 'Issue Detected' },
+  // Blacklist Checker states. "clean" intentionally does NOT reuse the
+  // generic "valid" badge copy — BlacklistResult.js renders its own
+  // qualified headline ("Clean Across 15 Major Blacklists") plus an
+  // equal-weight Spamhaus disclaimer, since an unqualified "Clean" badge
+  // here would overstate certainty (see lib/tools/blacklist.js header).
+  clean: { icon: 'circle-check-big', className: 'tool-result--valid', badge: 'Clean' },
+  listed_minor: { icon: 'circle-alert', className: 'tool-result--warning', badge: 'Listed — Minor' },
+  listed_major: { icon: 'circle-x', className: 'tool-result--not-found', badge: 'Listed — Action Needed' },
 };
 
 export default function ToolResultCard({ state, title, children }) {

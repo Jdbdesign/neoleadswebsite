@@ -9,6 +9,7 @@
 
 import DomainCheckerWidget from './DomainCheckerWidget';
 import DmarcResult from './DmarcResult';
+import { parseToolApiResponse } from '@/lib/tools/apiClient';
 
 async function checkDmarcDomain(domain) {
   const res = await fetch('/api/tools/dmarc-checker', {
@@ -16,8 +17,7 @@ async function checkDmarcDomain(domain) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ domain }),
   });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+  const data = await parseToolApiResponse(res);
   return data.result;
 }
 

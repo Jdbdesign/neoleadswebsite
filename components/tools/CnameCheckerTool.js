@@ -7,6 +7,7 @@
 
 import DomainCheckerWidget from './DomainCheckerWidget';
 import CnameResult from './CnameResult';
+import { parseToolApiResponse } from '@/lib/tools/apiClient';
 
 async function checkCnameSubdomain(subdomain) {
   const res = await fetch('/api/tools/cname-checker', {
@@ -14,8 +15,7 @@ async function checkCnameSubdomain(subdomain) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ domain: subdomain }),
   });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+  const data = await parseToolApiResponse(res);
   return data.result;
 }
 

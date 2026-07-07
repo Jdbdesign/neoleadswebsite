@@ -7,6 +7,7 @@
 
 import DomainSelectorCheckerWidget from './DomainSelectorCheckerWidget';
 import DkimResult from './DkimResult';
+import { parseToolApiResponse } from '@/lib/tools/apiClient';
 
 async function checkDkimDomain(domain, selector) {
   const res = await fetch('/api/tools/dkim-record-lookup', {
@@ -14,8 +15,7 @@ async function checkDkimDomain(domain, selector) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ domain, selector }),
   });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+  const data = await parseToolApiResponse(res);
   return data.result;
 }
 
