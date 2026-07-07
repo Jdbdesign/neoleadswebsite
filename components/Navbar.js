@@ -35,6 +35,95 @@ const CASE_STUDIES = [
   { href: '/case-studies/the-reply-rate-turnaround', icon: 'mail-open', title: 'The Reply Rate Turnaround', desc: 'From 1.8% to 11.4% reply rate — same list, same offer, different system' },
 ];
 
+const TOOLS_COLUMNS = [
+  {
+    key: 'email-auth',
+    title: 'Email Authentication Tools',
+    desc: 'Free diagnostic tools for the DNS records that determine whether your emails get delivered.',
+    items: [
+      { href: '/tools/spf-checker', icon: 'shield', title: 'SPF Checker', desc: 'Verify your SPF record is configured correctly' },
+      { href: '/tools/dkim-record-lookup', icon: 'key-round', title: 'DKIM Record Lookup', desc: 'Check your DKIM signature setup' },
+      { href: '/tools/dmarc-checker', icon: 'shield-check', title: 'DMARC Checker', desc: 'See your DMARC policy and enforcement status' },
+      // { href: '/tools/spf-record-generator', icon: 'file-code', title: 'SPF Record Generator', desc: 'Build a correctly formatted SPF record' },
+      // { href: '/tools/dkim-generator', icon: 'key-square', title: 'DKIM Generator', desc: 'Generate a DKIM key pair and DNS record' },
+      // { href: '/tools/dmarc-record-generator', icon: 'file-check', title: 'DMARC Record Generator', desc: 'Create a DMARC record with the right policy' },
+      { href: '/tools/cname-checker', icon: 'link', title: 'CNAME Checker', desc: 'Confirm your CNAME records are pointing correctly' },
+      { href: '/tools/ssl-checker', icon: 'lock', title: 'SSL Checker', desc: 'Check SSL certificate status and expiration' },
+      { href: '/tools/domain-blacklist-checker', icon: 'shield-alert', title: 'Domain Blacklist Checker', desc: 'Scan against 80+ major blacklists' },
+    ],
+  },
+  {
+    key: 'email-deliverability',
+    title: 'Email Deliverability Tools',
+    desc: 'Free calculators and checkers for campaign metrics.',
+    items: [
+      { href: '/tools/email-verifier', icon: 'badge-check', title: 'Email Verifier', desc: 'Check if an email address is valid and deliverable' },
+      { href: '/tools/blacklist-checker', icon: 'search-x', title: 'Blacklist Checker', desc: 'Check any domain or IP against major blacklists' },
+      { href: '/tools/bounce-rate-calculator', icon: 'mail-x', title: 'Bounce Rate Calculator', desc: 'Calculate and benchmark your bounce rate' },
+      { href: '/tools/open-rate-calculator', icon: 'mail-open', title: 'Open Rate Calculator', desc: 'Calculate and benchmark your open rate' },
+      { href: '/tools/click-to-open-rate-calculator', icon: 'mouse-pointer-click', title: 'Click-to-Open Rate Calculator', desc: 'Measure opens converting into clicks' },
+      { href: '/tools/spam-complaint-rate-calculator', icon: 'triangle-alert', title: 'Spam Complaint Rate Calculator', desc: 'Check if your complaint rate is risky' },
+      { href: '/tools/inbox-placement-tester', icon: 'inbox', title: 'Inbox Placement Tester', desc: 'See where your emails actually land' },
+    ],
+  },
+  {
+    key: 'content-ai',
+    title: 'Content & AI Writing Tools',
+    desc: 'Free AI-powered writing tools for cold email copy.',
+    items: [
+      { href: '/tools/ai-cold-email-generator', icon: 'sparkles', title: 'AI Cold Email Generator', desc: 'Generate a personalized cold email opener' },
+      { href: '/tools/ai-subject-line-generator', icon: 'wand-sparkles', title: 'AI Subject Line Generator', desc: 'Get subject lines optimized for opens' },
+      { href: '/tools/subject-line-analyser', icon: 'scan-search', title: 'Subject Line Analyser', desc: 'Get a spam-risk and open-rate prediction' },
+      { href: '/tools/spam-phrase-checker', icon: 'file-warning', title: 'Spam Phrase Checker', desc: 'Scan for spam-triggering words and phrases' },
+      { href: '/tools/email-signature-generator', icon: 'pen-tool', title: 'Email Signature Generator', desc: 'Build a professional email signature' },
+      { href: '/tools/grammar-checker', icon: 'spell-check', title: 'Grammar Checker', desc: 'Catch grammar and tone issues in copy' },
+    ],
+  },
+];
+
+// Flatten all tool hrefs for active-state detection.
+const ALL_TOOL_HREFS = TOOLS_COLUMNS.flatMap((col) => col.items.map((i) => i.href));
+
+function MobileToolsAccordion({ pathname, onNav }) {
+  const [expanded, setExpanded] = useState(null); // which column key is expanded
+
+  return (
+    <div className="mobile-tools-accordion">
+      <span className="mobile-group-label">Tools</span>
+      {TOOLS_COLUMNS.map((col) => (
+        <div key={col.key} className="mobile-tools-cat">
+          <button
+            type="button"
+            className={`mobile-tools-cat-trigger${expanded === col.key ? ' is-open' : ''}`}
+            onClick={() => setExpanded((v) => (v === col.key ? null : col.key))}
+            aria-expanded={expanded === col.key}
+          >
+            {col.title}
+            <Icon name="chevron-down" />
+          </button>
+          <div className={`mobile-tools-cat-items${expanded === col.key ? ' is-open' : ''}`}>
+            <div className="mobile-tools-cat-inner">
+              {col.items.map((tool) => (
+                <Link
+                  key={tool.href}
+                  className={`mobile-sub${pathname === tool.href ? ' is-active' : ''}`}
+                  href={tool.href}
+                  onClick={onNav}
+                >
+                  {tool.title}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))}
+      <Link className="mobile-sub mobile-tools-explore" href="/tools" onClick={onNav}>
+        Explore All Tools
+      </Link>
+    </div>
+  );
+}
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   // Which mega-menu is open: 'products' | 'solutions' | null. Only one at a time.
@@ -50,6 +139,7 @@ export default function Navbar() {
   const productsActive = PRODUCTS.some((p) => p.href === pathname);
   const solutionsActive = SOLUTIONS.some((s) => s.href === pathname);
   const caseStudiesActive = CASE_STUDIES.some((c) => c.href === pathname);
+  const toolsActive = ALL_TOOL_HREFS.includes(pathname) || pathname === '/tools';
 
   // Mega-menus: close on outside click or Escape (matches original behaviour).
   useEffect(() => {
@@ -211,15 +301,73 @@ export default function Navbar() {
               </div>
             </div>
             <Link href="/pricing" className={isActive('/pricing') ? 'is-active' : undefined} aria-current={isActive('/pricing') ? 'page' : undefined}>Pricing</Link>
-            <a href="#integrations">Integration</a>
-            <a href="#features">
+            <Link href="/integrations" className={isActive('/integrations') ? 'is-active' : undefined} aria-current={isActive('/integrations') ? 'page' : undefined}>Integration</Link>
+            {/* <a href="#features">
               Resources{' '}
               <span className="caret" aria-hidden="true"><Icon name="chevron-down" /></span>
-            </a>
-            <a href="#features">
-              Tools{' '}
-              <span className="caret" aria-hidden="true"><Icon name="chevron-down" /></span>
-            </a>
+            </a> */}
+            <div
+              className={`nav-item${openMenu === 'tools' ? ' open' : ''}${toolsActive ? ' is-active' : ''}`}
+              id="toolsNav"
+            >
+              <button
+                className="nav-trigger"
+                type="button"
+                aria-haspopup="true"
+                aria-expanded={openMenu === 'tools'}
+                aria-controls="toolsMenu"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setOpenMenu((v) => (v === 'tools' ? null : 'tools'));
+                }}
+              >
+                Tools{' '}
+                <span className="caret" aria-hidden="true">
+                  <Icon name="chevron-down" />
+                </span>
+              </button>
+
+              <div className="mega-menu mega-tools" id="toolsMenu" role="menu" aria-label="Tools">
+                {/* Scrollable column area — isolated from page scroll via
+                    overscroll-behavior: contain (see CSS). The footer below
+                    sits outside this scroll region so it always stays visible. */}
+                <div className="mega-tools-scroll">
+                  <div className="mega-tools-grid">
+                    {TOOLS_COLUMNS.map((col) => (
+                      <div key={col.key} className={`mega-tools-col${col.exclusive ? ' mega-tools-col--exclusive' : ''}`}>
+                        <div className="mega-tools-col-header">
+                          <span className="mega-tools-col-title">{col.title}</span>
+                          {col.exclusive && <span className="mega-tools-exclusive-badge">NeoLeads Exclusive</span>}
+                        </div>
+                        {col.items.map((tool) => (
+                          <Link
+                            key={tool.href}
+                            className={`mega-tool-item${isActive(tool.href) ? ' is-active' : ''}`}
+                            role="menuitem"
+                            aria-current={isActive(tool.href) ? 'page' : undefined}
+                            href={tool.href}
+                            onClick={() => setOpenMenu(null)}
+                          >
+                            <span className="mega-tool-ic">
+                              <Icon name={tool.icon} />
+                            </span>
+                            <span className="mega-tool-text">
+                              <span className="mega-tool-title">{tool.title}</span>
+                              <span className="mega-tool-desc">{tool.desc}</span>
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="mega-tools-footer">
+                  <Link href="/tools" onClick={() => setOpenMenu(null)}>
+                    Explore All Tools <Icon name="arrow-right" />
+                  </Link>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div className="nav-right">
@@ -276,9 +424,9 @@ export default function Navbar() {
           </Link>
         ))}
         <Link href="/pricing" className={isActive('/pricing') ? 'is-active' : undefined} aria-current={isActive('/pricing') ? 'page' : undefined} onClick={() => setMobileOpen(false)}>Pricing</Link>
-        <a href="#integrations" onClick={() => setMobileOpen(false)}>Integration</a>
-        <a href="#features" onClick={() => setMobileOpen(false)}>Resources</a>
-        <a href="#features" onClick={() => setMobileOpen(false)}>Tools</a>
+        <Link href="/integrations" className={isActive('/integrations') ? 'is-active' : undefined} aria-current={isActive('/integrations') ? 'page' : undefined} onClick={() => setMobileOpen(false)}>Integration</Link>
+        {/* <a href="#features" onClick={() => setMobileOpen(false)}>Resources</a> */}
+        <MobileToolsAccordion pathname={pathname} onNav={() => setMobileOpen(false)} />
         <a href="#pricing" onClick={() => setMobileOpen(false)}>Log In</a>
       </div>
     </>
