@@ -21,6 +21,12 @@ const STATE_CONFIG = {
   // alias either exists or doesn't) — "Found" avoids implying the tool
   // judged the target as correct for any particular platform.
   found: { icon: 'circle-check-big', className: 'tool-result--valid', badge: 'Found' },
+  // SSL Checker states. "invalid" covers expired/self-signed/hostname
+  // mismatch AND "no HTTPS at all" as a single red state with distinct copy
+  // per case (not a 4th visual state) — see lib/tools/ssl.js and
+  // SslResult.js for how `reason` drives the message.
+  expiring_soon: { icon: 'circle-alert', className: 'tool-result--warning', badge: 'Expiring Soon' },
+  invalid: { icon: 'circle-x', className: 'tool-result--not-found', badge: 'Issue Detected' },
 };
 
 export default function ToolResultCard({ state, title, children }) {
